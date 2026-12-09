@@ -16,5 +16,14 @@ resource "aws_cloudformation_stack" "cloudformation_stacks" {
   template_body      = each.value.template_body
   template_url       = each.value.template_url
   timeout_in_minutes = each.value.timeout_in_minutes
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 

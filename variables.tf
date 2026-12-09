@@ -18,6 +18,10 @@ Optional:
     - template_body
     - template_url
     - timeout_in_minutes
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +40,11 @@ EOT
     template_body      = optional(string)
     template_url       = optional(string)
     timeout_in_minutes = optional(number)
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
